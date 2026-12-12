@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal Familiar - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .portal {
+            background-color: var(--crema);
+            border: 2px solid var(--verde);
+            border-radius: 12px;
+            width: 680px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(19, 91, 125, 0.12);
+        }
+        .header {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h2 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .titulo-con-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.titulo-con-logo img {
+    width: 34px;
+    height: 34px;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: var(--crema);
+    padding: 2px;
+}
+        
+.header span {
+            background-color: var(--verde);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .body-portal {
+            padding: 22px 26px;
+        }
+        .ficha-residente {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--azul);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ficha-residente h3 {
+            color: var(--azul);
+            margin: 0 0 4px 0;
+            font-size: 16px;
+        }
+        .ficha-residente p {
+            color: var(--verde);
+            margin: 0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .estado-general {
+            background-color: var(--crema);
+            border: 1.5px solid var(--verde);
+            color: var(--azul);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: bold;
+        }
+        .grid-info {
+            display: flex;
+            gap: 16px;
+        }
+        .tarjeta-info {
+            flex: 1;
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .tarjeta-info h4 {
+            color: var(--azul);
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            border-bottom: 1px solid var(--verde);
+            padding-bottom: 5px;
+        }
+        .tarjeta-info p {
+            color: var(--azul);
+            font-size: 12.5px;
+            line-height: 1.45;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal">
+               <div class="header">
+            <div class="titulo-con-logo">
+                <img src="img/logo.png" alt="Logo EdadSegura">
+                <h2>EdadSegura • Portal de Consulta Familiar (RF09)</h2>
+            </div>
+            <span>Acudiente Autorizado</span>
+        </div>
+        <div class="body-portal">
+            <div class="ficha-residente">
+                <div>
+                    <h3>Residente: María Elena Gómez Pérez</h3>
+                    <p>C.C. 22.456.789 • EPS: Sura • Seguimiento Diario (RF11)</p>
+                </div>
+                <div class="estado-general">Estado: Estable y Activa</div>
+            </div>
+
+            <div class="grid-info">
+                <div class="tarjeta-info">
+                    <h4>📋 Novedades del Día (RF11)</h4>
+                    <p>• Desayuno y almuerzo completos.<br>• Participó en terapia de movilidad.<br>• Signos vitales dentro de rango normal.</p>
+                </div>
+                <div class="tarjeta-info">
+                    <h4>📅 Próxima Cita Médica (RF05)</h4>
+                    <p>• Especialidad: Medicina General<br>• Fecha: 15 de diciembre – 09:30 AM<br>• Estado: Confirmada con acompañante.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

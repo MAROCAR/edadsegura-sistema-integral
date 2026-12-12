@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventarios y Proveedores - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root { --crema: #FBF7EE; --azul: #135B7D; --verde: #658361; }
+        body { background-color: #EDEDED; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; justify-content: center; padding: 25px; }
+        .pantalla { background-color: var(--crema); border: 2px solid var(--azul); border-radius: 12px; width: 860px; overflow: hidden; box-shadow: 0 10px 25px rgba(19, 91, 125, 0.15); display: flex; min-height: 480px; }
+        .sidebar { width: 220px; background-color: var(--azul); color: var(--crema); padding: 20px 15px; display: flex; flex-direction: column; justify-content: space-between; }
+        .marca { font-family: Georgia, serif; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 10px; padding-bottom: 15px; border-bottom: 1px solid rgba(251, 247, 238, 0.25); margin-bottom: 18px; }
+        .marca img { width: 34px; height: 34px; object-fit: cover; border-radius: 50%; background-color: var(--crema); padding: 2px; }
+        .marca span { color: #A3C19E; }
+        .menu-item { padding: 10px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 6px; cursor: pointer; }
+        .menu-item:hover { background-color: rgba(101, 131, 97, 0.5); }
+        .menu-item.activo { background-color: var(--verde); font-weight: bold; }
+        .btn-emergencia { background-color: var(--crema); color: var(--azul); border: 2px solid var(--verde); padding: 10px; border-radius: 8px; font-weight: bold; font-size: 12px; text-align: center; cursor: pointer; }
+        .main { flex: 1; padding: 22px 26px; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--verde); padding-bottom: 12px; margin-bottom: 18px; }
+        .topbar h2 { color: var(--azul); font-size: 18px; margin: 0; }
+        .usuario-badge { background-color: var(--verde); color: var(--crema); padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 600; }
+        .panel-form { background-color: #FFFFFF; border: 1.5px solid var(--verde); border-radius: 8px; padding: 16px; margin-bottom: 18px; }
+        .panel-form h3 { color: var(--azul); font-size: 14.5px; margin: 0 0 12px 0; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+        .campo label { display: block; color: var(--azul); font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+        .campo input, .campo select { width: 100%; padding: 7px 9px; border: 1.5px solid var(--verde); border-radius: 5px; font-size: 12.5px; color: var(--azul); box-sizing: border-box; }
+        .btn-guardar { background-color: var(--azul); color: var(--crema); border: none; padding: 8px 18px; border-radius: 18px; font-size: 12.5px; font-weight: bold; cursor: pointer; width: 100%; }
+        .panel-tabla { background-color: #FFFFFF; border: 1.5px solid var(--azul); border-radius: 8px; padding: 15px; }
+        .panel-tabla h3 { color: var(--azul); font-size: 14.5px; margin: 0 0 10px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th { background-color: var(--azul); color: var(--crema); text-align: left; padding: 8px 10px; }
+        td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; color: var(--azul); }
+        .pill-ok { background-color: var(--crema); border: 1px solid var(--verde); color: var(--verde); padding: 3px 8px; border-radius: 10px; font-weight: bold; font-size: 11px; }
+        .pill-bajo { background-color: #FEF2F2; border: 1px solid #B91C1C; color: #B91C1C; padding: 3px 8px; border-radius: 10px; font-weight: bold; font-size: 11px; }
+        .pill-ok {
+    background-color: var(--crema);
+    border: 1px solid var(--verde);
+    color: var(--verde);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 11px;
+    white-space: nowrap;
+    display: inline-block;
+}
+.pill-bajo {
+    background-color: #FEF2F2;
+    border: 1px solid #B91C1C;
+    color: #B91C1C;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 11px;
+    white-space: nowrap;
+    display: inline-block;
+}
+    </style>
+</head>
+<body>
+    <div class="pantalla">
+        <div class="sidebar">
+            <div>
+                <div class="marca"><img src="img/logo.png" alt="Logo EdadSegura"><div>Edad<span>Segura</span></div></div>
+                <div class="menu-item" onclick="window.location.href='dashboard_edadsegura.html'">📊 Panel Principal (RF10)</div>
+                <div class="menu-item" onclick="window.location.href='pantalla2_registro.html'">👴 Residentes (RF01)</div>
+                <div class="menu-item" onclick="window.location.href='asistencial.html'">🩺 Historia Clínica (RF02)</div>
+                <div class="menu-item" onclick="window.location.href='administrativa.html'">📅 Citas y Legal (RF05/07)</div>
+                <div class="menu-item activo" onclick="window.location.href='inventarios.html'">📦 Inventarios (RF14)</div>
+                <div class="menu-item" onclick="window.location.href='seguridad.html'">🔐 Seguridad (RF08)</div>
+                <div class="menu-item" onclick="window.location.href='mapa_navegacion.html'">🗺️ Mapa Navegación</div>
+            </div>
+            <div class="btn-emergencia" onclick="alert('🚨 Alerta crítica enviada a EMI / AMI y acudientes (RF13)')">🚨 ALERTA EMERGENCIA<br>EMI / AMI (RF13)</div>
+        </div>
+
+        <div class="main">
+            <div class="topbar">
+                <h2>Control de Inventarios y Proveedores (RF14.1 – RF14.7)</h2>
+                <div class="usuario-badge">Perfil: Jefe de Inventarios</div>
+            </div>
+
+            <div class="panel-form">
+                <h3>Registrar Movimiento de Insumo o Medicamento (RF14.2 / RF14.3)</h3>
+                <div class="grid-3">
+                    <div class="campo">
+                        <label>Insumo / Producto *</label>
+                        <input type="text" id="prodNombre" placeholder="Ej. Guantes Nitrilo M">
+                    </div>
+                    <div class="campo">
+                        <label>Proveedor *</label>
+                        <input type="text" id="prodProv" placeholder="Ej. Droguería Central">
+                    </div>
+                    <div class="campo">
+                        <label>Cantidad Disponible *</label>
+                        <input type="number" id="prodCant" placeholder="Ej. 50">
+                    </div>
+                </div>
+                <div style="margin-top: 12px; width: 200px;">
+                    <button class="btn-guardar" onclick="agregarInsumo()">Actualizar Stock</button>
+                </div>
+            </div>
+
+            <div class="panel-tabla">
+                <h3>Stock en Tiempo Real y Alertas de Reabastecimiento (RF14.5)</h3>
+                <table>
+                    <thead>
+                        <tr><th>Insumo / Medicamento</th><th>Proveedor</th><th>Stock Actual</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody id="tablaStock">
+                        <tr><td>Losartán 50 mg (Cajas x 30)</td><td>FarmaSalud S.A.</td><td>42 cajas</td><td><span class="pill-ok">✓ Stock Óptimo</span></td></tr>
+                        <tr><td>Pañales Adulto Talla G</td><td>Insumos Médicos del Caribe</td><td>8 paquetes</td><td><span class="pill-bajo">⚠ Stock Bajo (RF14.5)</span></td></tr>
+                        <tr><td>Alcohol Antiséptico 70%</td><td>Distribuidora Clínica</td><td>4 galones</td><td><span class="pill-bajo">⚠ Reabastecer</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function agregarInsumo() {
+            const nom = document.getElementById('prodNombre').value.trim();
+            const prov = document.getElementById('prodProv').value.trim();
+            const cant = parseInt(document.getElementById('prodCant').value);
+            if (!nom || !prov || isNaN(cant)) { alert("Complete todos los datos del insumo (*)."); return; }
+            const badge = cant <= 10 ? `<span class="pill-bajo">⚠ Stock Bajo (RF14.5)</span>` : `<span class="pill-ok">✓ Stock Óptimo</span>`;
+            const fila = `<tr><td>${nom}</td><td>${prov}</td><td>${cant} unidades</td><td>${badge}</td></tr>`;
+            document.getElementById('tablaStock').innerHTML = fila + document.getElementById('tablaStock').innerHTML;
+            alert("Inventario actualizado en tiempo real.");
+            window.location.href = "dashboard_edadsegura.html";
+        }
+    </script>
+</body>
+</html>

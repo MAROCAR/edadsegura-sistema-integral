@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ecosistemas Móviles - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #EDEDED;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .lienzo {
+            background-color: #FFFFFF;
+            border: 2px solid var(--verde);
+            border-radius: 12px;
+            padding: 28px 32px;
+            width: 960px;
+            box-shadow: 0 8px 22px rgba(19, 91, 125, 0.12);
+        }
+        .encabezado {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .encabezado h2 {
+            color: var(--azul);
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .encabezado p {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .nodo-central {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+            width: 520px;
+            margin: 0 auto;
+        }
+        .linea-v {
+            width: 2.5px;
+            height: 20px;
+            background-color: var(--azul);
+            margin: 0 auto;
+        }
+        .barra-h {
+            width: 68%;
+            height: 2.5px;
+            background-color: var(--azul);
+            margin: 0 auto;
+        }
+        .grid-ecosistemas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .columna {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .conector {
+            width: 2px;
+            height: 16px;
+            background-color: var(--azul);
+        }
+        .tarjeta-eco {
+            width: 100%;
+            background-color: var(--crema);
+            border: 1.5px solid var(--azul);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .tarjeta-eco.hibrido {
+            border-color: var(--verde);
+        }
+        .cabecera-eco {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 12px;
+            text-align: center;
+        }
+        .tarjeta-eco.hibrido .cabecera-eco {
+            background-color: var(--verde);
+        }
+        .cabecera-eco span {
+            display: block;
+            font-size: 10.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            margin-bottom: 3px;
+        }
+        .cabecera-eco h3 {
+            font-size: 16px;
+            margin: 0;
+        }
+        .cuerpo-eco {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 12.5px;
+            color: var(--azul);
+        }
+        .dato-bloque {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(101, 131, 97, 0.35);
+            border-radius: 6px;
+            padding: 8px 10px;
+        }
+        .dato-bloque strong {
+            display: block;
+            font-size: 11px;
+            color: var(--verde);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .pie-eco {
+            margin-top: auto;
+            background-color: rgba(19, 91, 125, 0.08);
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: bold;
+            color: var(--azul);
+            border-top: 1px solid rgba(19, 91, 125, 0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lienzo">
+        <div class="encabezado">
+            <h2>Ecosistemas de Desarrollo para Aplicaciones Móviles</h2>
+            <p>Comparativa de entornos nativos (Android / iOS) frente al enfoque híbrido y multiplataforma</p>
+        </div>
+
+        <div class="nodo-central">
+            ARQUITECTURA DE DESARROLLO MÓVIL (IDE, LENGUAJES Y DISTRIBUCIÓN)
+        </div>
+        <div class="linea-v"></div>
+        <div class="barra-h"></div>
+
+        <div class="grid-ecosistemas">
+            <!-- ECOSISTEMA 1: ANDROID -->
+            <div class="columna">
+                <div class="conector"></div>
+                <div class="tarjeta-eco">
+                    <div class="cabecera-eco">
+                        <span>Nativo • Google</span>
+                        <h3>🤖 Ecosistema Android</h3>
+                    </div>
+                    <div class="cuerpo-eco">
+                        <div class="dato-bloque">
+                            <strong>IDE Oficial</strong>
+                            Android Studio (IntelliJ)
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>Lenguajes Principales</strong>
+                            Kotlin (Oficial) y Java
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>UI y Distribución</strong>
+                            Jetpack Compose / XML<br>Tienda: <em>Google Play Store</em>
+                        </div>
+                    </div>
+                    <div class="pie-eco">✓ Máximo acceso al hardware</div>
+                </div>
+            </div>
+
+            <!-- ECOSISTEMA 2: iOS -->
+            <div class="columna">
+                <div class="conector"></div>
+                <div class="tarjeta-eco">
+                    <div class="cabecera-eco">
+                        <span>Nativo • Apple</span>
+                        <h3>🍎 Ecosistema iOS</h3>
+                    </div>
+                    <div class="cuerpo-eco">
+                        <div class="dato-bloque">
+                            <strong>IDE Oficial</strong>
+                            Xcode (exclusivo macOS)
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>Lenguajes Principales</strong>
+                            Swift (Oficial) y Objective-C
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>UI y Distribución</strong>
+                            SwiftUI / UIKit<br>Tienda: <em>Apple App Store</em>
+                        </div>
+                    </div>
+                    <div class="pie-eco">✓ Alto rendimiento y seguridad</div>
+                </div>
+            </div>
+
+            <!-- ECOSISTEMA 3: HÍBRIDO / MULTIPLATAFORMA -->
+            <div class="columna">
+                <div class="conector"></div>
+                <div class="tarjeta-eco hibrido">
+                    <div class="cabecera-eco">
+                        <span>Código Único • Ambas Plataformas</span>
+                        <h3>🌐 Híbrido / Multiplataforma</h3>
+                    </div>
+                    <div class="cuerpo-eco">
+                        <div class="dato-bloque">
+                            <strong>IDE Habituales</strong>
+                            Visual Studio Code, Android Studio, Xcode
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>Lenguajes y Frameworks</strong>
+                            HTML5 / CSS3 / JS (Ionic, React Native) y Dart (Flutter)
+                        </div>
+                        <div class="dato-bloque">
+                            <strong>Ventaja Principal</strong>
+                            Una sola base de código para Android e iOS
+                        </div>
+                    </div>
+                    <div class="pie-eco">✓ Menor costo y despliegue rápido</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

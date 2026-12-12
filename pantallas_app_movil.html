@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Interfaces App Móvil - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #EDEDED;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .titulo-galeria {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .titulo-galeria h2 {
+            color: var(--azul);
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        .titulo-galeria p {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .grid-celulares {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            max-width: 1180px;
+        }
+        /* Marco realista de teléfono móvil */
+        .telefono {
+            width: 270px;
+            height: 550px;
+            background-color: var(--crema);
+            border: 8px solid #1E293B;
+            border-radius: 30px;
+            box-shadow: 0 10px 24px rgba(19, 91, 125, 0.16);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        .notch {
+            width: 90px;
+            height: 14px;
+            background-color: #1E293B;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            margin: 0 auto;
+        }
+        /* Top App Bar */
+        .app-bar {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge-sos {
+            background-color: #DC2626;
+            color: #FFFFFF;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+        }
+        /* Contenido táctil */
+        .pantalla-body {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .etiqueta-vista {
+            font-size: 10px;
+            font-weight: bold;
+            color: var(--verde);
+            text-transform: uppercase;
+        }
+        .h3-movil {
+            color: var(--azul);
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+        .card-movil {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(101, 131, 97, 0.4);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 11.5px;
+            color: #334155;
+        }
+        .card-movil strong {
+            color: var(--azul);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .input-movil {
+            width: 100%;
+            height: 36px;
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            padding: 0 10px;
+            font-size: 11.5px;
+            color: #475569;
+            display: flex;
+            align-items: center;
+        }
+        .btn-tactil {
+            width: 100%;
+            height: 40px;
+            background-color: var(--azul);
+            color: var(--crema);
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 12.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 4px;
+        }
+        .btn-tactil.verde {
+            background-color: var(--verde);
+        }
+        /* Bottom Navigation Bar (Ergonomía del pulgar) */
+        .bottom-nav {
+            background-color: #FFFFFF;
+            border-top: 1.5px solid rgba(101, 131, 97, 0.35);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 6px 2px;
+            text-align: center;
+            font-size: 9.5px;
+            color: #64748B;
+        }
+        .nav-item.activo {
+            color: var(--azul);
+            font-weight: bold;
+        }
+        .nav-item span {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="titulo-galeria">
+        <h2>Prototipo de Interfaces Gráficas – App Móvil EdadSegura (360 x 800 px)</h2>
+        <p>Diseño responsivo táctil con navegación inferior ergonómica y cumplimiento de estándares WCAG</p>
+    </div>
+
+    <div class="grid-celulares">
+        <!-- PANTALLA M1: LOGIN MÓVIL -->
+        <div class="telefono">
+            <div class="notch"></div>
+            <div class="pantalla-body" style="justify-content: center;">
+                <div style="text-align:center; margin-bottom:6px;">
+                    <img src="img/logo.png" alt="Logo EdadSegura" style="width: 115px; height: auto; display: block; margin: 0 auto 6px auto; border-radius: 8px;">
+                    <h3 class="h3-movil" style="font-size:16px;">EdadSegura Móvil</h3>
+                    <span class="etiqueta-vista">M1 • Acceso Seguro (RF08)</span>
+                </div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Perfil de Usuario *</div>
+                <div class="input-movil">Personal Asistencial ▾</div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Usuario o Cédula *</div>
+                <div class="input-movil">enfermeria.jefe</div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Contraseña *</div>
+                <div class="input-movil">••••••••</div>
+                <div class="btn-tactil">Ingresar a la App</div>
+                <div style="text-align:center; font-size:10.5px; color:var(--verde); margin-top:4px;">¿Olvidó su contraseña?</div>
+            </div>
+        </div>
+
+        <!-- PANTALLA M2: INICIO / DASHBOARD MÓVIL -->
+        <div class="telefono">
+            <div class="notch"></div>
+            <div class="app-bar">
+                <span style="display:flex; align-items:center; gap:6px;">
+    <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+    EdadSegura
+</span>
+                <span class="badge-sos">🚨 SOS EMI</span>
+            </div>
+            <div class="pantalla-body">
+                <span class="etiqueta-vista">M2 • Panel Principal Móvil</span>
+                <h3 class="h3-movil">Resumen del Turno</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="card-movil" style="text-align:center;">
+                        <strong style="font-size:18px;">24</strong>Residentes Activos
+                    </div>
+                    <div class="card-movil" style="text-align:center;">
+                        <strong style="font-size:18px; color:#B91C1C;">2</strong>Alertas Médicas
+                    </div>
+                </div>
+                <div class="card-movil" style="border-left:4px solid #B91C1C;">
+                    <strong>⏰ Dosis Próxima (12:30 PM)</strong>
+                    Carlos A. Ruiz – Metformina 850 mg
+                </div>
+                <div class="card-movil" style="border-left:4px solid var(--verde);">
+                    <strong>📅 Cita Programada Hoy</strong>
+                    María E. Gómez – Geriatría (2:00 PM)
+                </div>
+                <div class="btn-tactil verde">+ Nuevo Registro Rápido</div>
+            </div>
+            <div class="bottom-nav">
+                <div class="nav-item activo"><span>🏠</span>Inicio</div>
+                <div class="nav-item"><span>🩺</span>Clínico</div>
+                <div class="nav-item"><span>📅</span>Citas</div>
+                <div class="nav-item"><span>👨‍👩‍👧</span>Familiar</div>
+            </div>
+        </div>
+
+        <!-- PANTALLA M3: ASISTENCIAL MÓVIL -->
+        <div class="telefono">
+            <div class="notch"></div>
+            <div class="app-bar">
+                <span style="display:flex; align-items:center; gap:6px;">
+    <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+    Módulo Asistencial
+</span>
+                <span class="badge-sos">🚨 SOS</span>
+            </div>
+            <div class="pantalla-body">
+                <span class="etiqueta-vista">M3 • Signos Vitales (RF02)</span>
+                <h3 class="h3-movil">Control en Habitación</h3>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Residente *</div>
+                <div class="input-movil">María Elena Gómez ▾</div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Presión Arterial (mmHg) *</div>
+                <div class="input-movil">120/80</div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Temperatura (°C) *</div>
+                <div class="input-movil">36.5 °C</div>
+                <div style="font-size:11px; color:var(--azul); font-weight:bold;">Observación Clínica *</div>
+                <div class="input-movil">Estable, sin novedad</div>
+                <div class="btn-tactil">Guardar Control Clínico</div>
+            </div>
+            <div class="bottom-nav">
+                <div class="nav-item"><span>🏠</span>Inicio</div>
+                <div class="nav-item activo"><span>🩺</span>Clínico</div>
+                <div class="nav-item"><span>📅</span>Citas</div>
+                <div class="nav-item"><span>👨‍👩‍👧</span>Familiar</div>
+            </div>
+        </div>
+
+        <!-- PANTALLA M5: PORTAL FAMILIAR MÓVIL -->
+        <div class="telefono">
+            <div class="notch"></div>
+            <div class="app-bar" style="background-color:var(--verde);">
+                 <span style="display:flex; align-items:center; gap:6px;">
+    <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+    Portal Familiar
+</span>
+                <span style="font-size:10px; opacity:0.9;">Solo Lectura</span>
+            </div>
+            <div class="pantalla-body">
+                <span class="etiqueta-vista">M5 • Consulta Acudiente (RF09)</span>
+                <h3 class="h3-movil">María Elena Gómez</h3>
+                <div class="card-movil" style="border-left:4px solid var(--verde);">
+                    <strong>✓ Estado General: Estable</strong>
+                    Signos vitales normales • Alimentación completa.
+                </div>
+                <div class="card-movil">
+                    <strong>📝 Novedad de Enfermería (Hoy)</strong>
+                    Participó en terapia física matutina con buen ánimo.
+                </div>
+                <div class="card-movil">
+                    <strong>🩺 Próxima Cita Médica</strong>
+                    Control Geriatría – 15 Dic (9:00 AM)
+                </div>
+            </div>
+            <div class="bottom-nav">
+                <div class="nav-item"><span>🏠</span>Inicio</div>
+                <div class="nav-item"><span>🩺</span>Clínico</div>
+                <div class="nav-item"><span>📅</span>Citas</div>
+                <div class="nav-item activo"><span>👨‍👩‍👧</span>Familiar</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

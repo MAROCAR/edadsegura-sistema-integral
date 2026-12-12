@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pantalla 1 - Inicio de Sesión | EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        .titulo-superior {
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .tarjeta {
+            width: 380px;
+            background-color: var(--crema);
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(19, 91, 125, 0.12);
+        }
+        .banner-logo {
+            width: 100%;
+            display: block;
+            border-bottom: 2px solid var(--azul);
+        }
+        .cuerpo-form {
+            padding: 22px 28px;
+            text-align: center;
+        }
+        h2 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+        .fila-campo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+        label {
+            width: 35%;
+            color: var(--azul);
+            font-size: 13px;
+            font-weight: 600;
+            padding-right: 10px;
+        }
+        input, select {
+            width: 65%;
+            padding: 7px 10px;
+            border: 1.5px solid var(--verde);
+            border-radius: 5px;
+            background-color: #FFFFFF;
+            color: var(--azul);
+            font-size: 13px;
+        }
+        .btn-ingresar {
+            background-color: var(--azul);
+            color: var(--crema);
+            border: none;
+            padding: 9px 28px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .enlace-olvido {
+            display: block;
+            color: var(--verde);
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            margin-top: 14px;
+        }
+        .nota-acceso {
+            color: var(--azul);
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(101, 131, 97, 0.3);
+        }
+        .aviso-recuperacion {
+    display: none; /* Oculto por defecto */
+    background-color: #FFFFFF;
+    border: 1.5px solid var(--verde);
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-top: 12px;
+}
+    </style>
+</head>
+<body>
+
+    <div class="titulo-superior">EdadSegura – Sistema de Gestión Geriátrica</div>
+
+    <div class="tarjeta">
+        <img src="img/logo.png" alt="Logo EdadSegura" class="banner-logo">
+        <div class="cuerpo-form">
+            <h2>Inicio de Sesión</h2>
+
+            <div class="fila-campo">
+                <label for="perfil">Perfil</label>
+                <select id="perfil">
+                    <option>Personal Médico</option>
+                    <option>Cuidadores</option>
+                    <option>Administrativo</option>
+                    <option>Personal Jurídico</option>
+                    <option>Inventarios</option>
+                    <option>Familiar Autorizado</option>
+                </select>
+            </div>
+
+            <div class="fila-campo">
+                <label for="usuario">Usuario</label>
+                <input type="text" id="usuario" placeholder="usuario@edadsegura.com">
+            </div>
+
+            <div class="fila-campo">
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" placeholder="••••••••">
+            </div>
+
+    <button class="btn-ingresar" onclick="ingresar()">Ingresar</button>
+    <a href="#" class="enlace-olvido" onclick="event.preventDefault(); mostrarAviso();">¿Olvidó su contraseña?</a>
+<div id="avisoClave" class="aviso-recuperacion">
+    ✓ Se ha enviado un enlace de recuperación a su correo institucional registrado (RF08).
+</div>
+            <div class="nota-acceso">
+                Acceso exclusivo para personal autorizado y familiares registrados
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function ingresar() {
+            const perfil = document.getElementById('perfil').value;
+            const usuario = document.getElementById('usuario').value.trim();
+            const clave = document.getElementById('clave').value.trim();
+
+            if (usuario === "" || clave === "") {
+                window.location.href = "pantalla3_error.html?origen=pantalla1_login.html";
+                return;
+            }
+
+            if (perfil === "Administrativo") {
+                window.location.href = "pantalla2_registro.html";
+            } else if (perfil === "Familiar Autorizado") {
+                window.location.href = "portal_familiar.html";
+            } else {
+                window.location.href = "dashboard_edadsegura.html";
+            }
+        }
+
+        function mostrarAviso() {
+            document.getElementById('avisoClave').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Android AVD - EdadSegura XML</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+        }
+        body {
+            background-color: #1E293B;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .barra-avd {
+            background-color: #0F172A;
+            color: #E2E8F0;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 24px;
+            width: 1120px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            font-size: 13px;
+        }
+        .barra-avd strong {
+            color: #38BDF8;
+        }
+        .badge-android {
+            background-color: #166534;
+            color: #DCFCE7;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11.5px;
+            font-weight: bold;
+        }
+        .grid-emulador {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            width: 1120px;
+        }
+        .columna-avd {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .etiqueta-xml {
+            background-color: #334155;
+            color: #F8FAFC;
+            font-family: 'Consolas', monospace;
+            font-size: 11px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .dispositivo-android {
+            width: 262px;
+            height: 520px;
+            background-color: var(--crema);
+            border: 6px solid #090D16;
+            border-radius: 24px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        /* Barra de estado nativa Android */
+        .status-bar {
+            background-color: #0D425B;
+            color: #FFFFFF;
+            font-size: 10px;
+            padding: 4px 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .toolbar-android {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .contenido-xml {
+            padding: 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .edit-text {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--verde);
+            border-radius: 6px;
+            height: 36px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            font-size: 11.5px;
+            color: #475569;
+        }
+        .btn-material {
+            background-color: var(--azul);
+            color: var(--crema);
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .card-view {
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            font-size: 11.5px;
+            color: #1E293B;
+        }
+        /* Barra de navegación Android (3 botones inferiores) */
+        .android-navbar {
+            background-color: #090D16;
+            color: #94A3B8;
+            height: 28px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="barra-avd">
+        <div><strong>Android Virtual Device (AVD Manager):</strong> Pixel_7_API_34 • Resolución: 360 x 800 dp (xhdpi)</div>
+        <div class="badge-android">🤖 Renderizado XML Activo</div>
+    </div>
+
+    <div class="grid-emulador">
+        <!-- VISTA 1 -->
+        <div class="columna-avd">
+            <div class="etiqueta-xml">activity_login.xml</div>
+            <div class="dispositivo-android">
+                <div class="status-bar" style="background:#1E293B;"><span>19:15</span><span>5G 🔋 100%</span></div>
+                <div class="contenido-xml" style="justify-content:center;">
+                    <img src="img/logo.png" alt="Logo" style="width:105px; margin:0 auto 6px; border-radius:8px;">
+                    <div style="text-align:center; color:var(--azul); font-weight:bold; font-size:16px;">EdadSegura Móvil</div>
+                    <div style="text-align:center; color:var(--verde); font-weight:bold; font-size:10px; margin-bottom:6px;">ACCESO SEGURO RBAC (RF08)</div>
+                    <div class="edit-text">Personal Asistencial ▾</div>
+                    <div class="edit-text">enfermeria.jefe</div>
+                    <div class="edit-text">••••••••</div>
+                    <div class="btn-material">INGRESAR A LA APP</div>
+                </div>
+                <div class="android-navbar"><span>◁</span><span>○</span><span>□</span></div>
+            </div>
+        </div>
+
+        <!-- VISTA 2 -->
+        <div class="columna-avd">
+            <div class="etiqueta-xml">activity_dashboard.xml</div>
+            <div class="dispositivo-android">
+                <div class="status-bar"><span>19:15</span><span>5G 🔋 100%</span></div>
+                <div class="toolbar-android">
+                    <span style="display:flex; align-items:center; gap:6px;">
+    <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+    EdadSegura
+</span>
+                    <span style="background:#DC2626; padding:2px 7px; border-radius:8px; font-size:10px;">🚨 SOS EMI</span>
+                </div>
+                <div class="contenido-xml">
+                    <div style="color:var(--azul); font-weight:bold; font-size:14px;">Resumen del Turno (RF10)</div>
+                    <div class="card-view" style="border-left:4px solid #DC2626;">
+                        <strong style="color:#DC2626;">⏰ Dosis Próxima (12:30 PM)</strong><br>
+                        Carlos A. Ruiz – Metformina 850 mg
+                    </div>
+                    <div class="card-view" style="border-left:4px solid var(--verde);">
+                        <strong style="color:var(--verde);">📅 Cita Programada Hoy</strong><br>
+                        María E. Gómez – Geriatría (2:00 PM)
+                    </div>
+                    <div class="card-view">
+                        <strong style="color:var(--azul);">👴 Residentes Activos: 24</strong><br>
+                        Sin novedades críticas en sala.
+                    </div>
+                </div>
+                <div class="android-navbar"><span>◁</span><span>○</span><span>□</span></div>
+            </div>
+        </div>
+
+        <!-- VISTA 3 -->
+        <div class="columna-avd">
+            <div class="etiqueta-xml">activity_asistencial.xml</div>
+            <div class="dispositivo-android">
+                <div class="status-bar"><span>19:15</span><span>5G 🔋 100%</span></div>
+                <div class="toolbar-android">
+    <span style="display:flex; align-items:center; gap:6px;">
+        <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+        Módulo Asistencial
+    </span>
+</div>
+                <div class="contenido-xml">
+                    <div style="color:var(--azul); font-weight:bold; font-size:14px;">Control Clínico (RF02)</div>
+                    <div class="edit-text">María Elena Gómez ▾</div>
+                    <div class="edit-text">Presión: 120/80 mmHg</div>
+                    <div class="edit-text">Temperatura: 36.5 °C</div>
+                    <div class="edit-text" style="height:64px; align-items:flex-start; padding-top:8px;">Observación: Paciente estable</div>
+                    <div class="btn-material">GUARDAR CONTROL CLÍNICO</div>
+                </div>
+                <div class="android-navbar"><span>◁</span><span>○</span><span>□</span></div>
+            </div>
+        </div>
+
+        <!-- VISTA 4 -->
+        <div class="columna-avd">
+            <div class="etiqueta-xml">activity_portal_familiar.xml</div>
+            <div class="dispositivo-android">
+                <div class="status-bar" style="background:#4E664B;"><span>19:15</span><span>5G 🔋 100%</span></div>
+                <div class="toolbar-android" style="background:var(--verde);">
+    <span style="display:flex; align-items:center; gap:6px;">
+        <img src="img/logo.png" alt="Logo" style="width:20px; height:20px; object-fit:cover; border-radius:50%; background:#fff;">
+        Portal Familiar (RF09)
+    </span>
+</div>
+                <div class="contenido-xml">
+                    <div class="card-view" style="border-left:4px solid var(--verde);">
+                        <strong style="color:var(--verde);">✓ Estado General: Estable</strong><br>
+                        Residente: María Elena Gómez • Signos vitales normales y alimentación completa.
+                    </div>
+                    <div class="card-view">
+                        <strong style="color:var(--azul);">📝 Bitácora Diaria (RF11)</strong><br>
+                        Participó en terapia física matutina con excelente ánimo.
+                    </div>
+                    <div class="card-view">
+                        <strong style="color:var(--azul);">🩺 Próxima Cita Médica</strong><br>
+                        Control Geriatría – 15 Dic (9:00 AM)
+                    </div>
+                </div>
+                <div class="android-navbar"><span>◁</span><span>○</span><span>□</span></div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

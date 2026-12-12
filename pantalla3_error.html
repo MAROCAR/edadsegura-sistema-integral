@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pantalla 3 - Notificación de Error | EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        .titulo-superior {
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .tarjeta {
+            width: 380px;
+            background-color: var(--crema);
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(19, 91, 125, 0.12);
+        }
+        .banner-logo {
+            width: 100%;
+            display: block;
+            border-bottom: 2px solid var(--azul);
+        }
+        .cuerpo-form {
+            padding: 24px 28px;
+            text-align: center;
+        }
+        .recuadro-alerta {
+            border: 1.5px solid var(--verde);
+            background-color: rgba(101, 131, 97, 0.12);
+            border-radius: 8px;
+            padding: 18px 15px;
+            margin-bottom: 18px;
+        }
+        .circulo-exclamacion {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            background-color: var(--azul);
+            color: var(--crema);
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50%;
+            border: 2.5px solid var(--verde);
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        p {
+            color: var(--azul);
+            font-size: 13px;
+            line-height: 1.45;
+            margin: 0;
+        }
+        .btn-reintentar {
+            background-color: var(--azul);
+            color: var(--crema);
+            border: none;
+            padding: 9px 26px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nota-acceso {
+            color: var(--azul);
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(101, 131, 97, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="titulo-superior">EdadSegura – Validación del Sistema</div>
+
+    <div class="tarjeta">
+        <img src="img/logo.png" alt="Logo EdadSegura" class="banner-logo">
+        <div class="cuerpo-form">
+            <div class="recuadro-alerta">
+                <div class="circulo-exclamacion">!</div>
+                <h2>Error en la Operación</h2>
+                <p>
+                    No se pudo procesar la solicitud. Verifique que sus credenciales sean válidas, que el <strong>número de cédula</strong> no esté duplicado y que todos los campos (*) estén completos.
+                </p>
+            </div>
+
+            <button class="btn-reintentar" onclick="volver()">Volver a intentar</button>
+            <div class="nota-acceso">
+                Control de integridad y manejo de excepciones (SRS 3.2)
+            </div>
+        </div>
+    </div>
+    <script>
+        function volver() {
+            const params = new URLSearchParams(window.location.search);
+            const origen = params.get('origen');
+            // Si hay una pantalla de origen, regresa allá; si no, vuelve al login
+            window.location.href = origen ? origen : "pantalla1_login.html";
+        }
+    </script>
+</body>
+</html>

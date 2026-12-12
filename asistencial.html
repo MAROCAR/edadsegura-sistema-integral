@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulo Asistencial y Clínico - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .pantalla {
+            background-color: var(--crema);
+            border: 2px solid var(--azul);
+            border-radius: 12px;
+            width: 860px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(19, 91, 125, 0.15);
+            display: flex;
+            min-height: 480px;
+        }
+        /* MENÚ LATERAL (Plantilla maestra) */
+        .sidebar {
+            width: 220px;
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .marca {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(251, 247, 238, 0.25);
+            margin-bottom: 18px;
+        }
+        .marca img {
+            width: 34px;
+            height: 34px;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: var(--crema);
+            padding: 2px;
+        }
+        .marca span {
+            color: #A3C19E;
+        }
+        .menu-item {
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+        .menu-item:hover {
+            background-color: rgba(101, 131, 97, 0.5);
+        }
+        .menu-item.activo {
+            background-color: var(--verde);
+            font-weight: bold;
+        }
+        .btn-emergencia {
+            background-color: var(--crema);
+            color: var(--azul);
+            border: 2px solid var(--verde);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+            cursor: pointer;
+        }
+        /* ÁREA PRINCIPAL */
+        .main {
+            flex: 1;
+            padding: 22px 26px;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--verde);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+        }
+        .topbar h2 {
+            color: var(--azul);
+            font-size: 18px;
+            margin: 0;
+        }
+        .usuario-badge {
+            background-color: var(--verde);
+            color: var(--crema);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        /* PANEL FORMULARIO CLÍNICO */
+        .panel-clinico {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .panel-clinico h3 {
+            color: var(--azul);
+            font-size: 14.5px;
+            margin: 0 0 12px 0;
+        }
+        .grid-campos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .campo label {
+            display: block;
+            color: var(--azul);
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .campo input, .campo select {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1.5px solid var(--verde);
+            border-radius: 5px;
+            font-size: 12.5px;
+            color: var(--azul);
+            box-sizing: border-box;
+        }
+        .fila-nota {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+        }
+        .btn-guardar {
+            background-color: var(--azul);
+            color: var(--crema);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 18px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        /* TABLA BITÁCORA */
+        .panel-tabla {
+            background-color: #FFFFFF;
+            border: 1.5px solid var(--azul);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .panel-tabla h3 {
+            color: var(--azul);
+            font-size: 14.5px;
+            margin: 0 0 10px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        th {
+            background-color: var(--azul);
+            color: var(--crema);
+            text-align: left;
+            padding: 8px 10px;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #E2E8F0;
+            color: var(--azul);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pantalla">
+        <!-- MENÚ LATERAL CONECTADO -->
+        <div class="sidebar">
+            <div>
+                <div class="marca">
+                    <!-- Usa img/logo.png o logo.png según tu carpeta -->
+                    <img src="img/logo.png" alt="Logo EdadSegura">
+                    <div>Edad<span>Segura</span></div>
+                </div>
+                <div class="menu-item" onclick="window.location.href='dashboard_edadsegura.html'">📊 Panel Principal (RF10)</div>
+                <div class="menu-item" onclick="window.location.href='pantalla2_registro.html'">👴 Residentes (RF01)</div>
+                <div class="menu-item activo" onclick="window.location.href='asistencial.html'">🩺 Historia Clínica (RF02)</div>
+                <div class="menu-item" onclick="window.location.href='administrativa.html'">📅 Citas y Legal (RF05/07)</div>
+                <div class="menu-item" onclick="window.location.href='inventarios.html'">📦 Inventarios (RF14)</div>
+                <div class="menu-item" onclick="window.location.href='seguridad.html'">🔐 Seguridad (RF08)</div>
+                <div class="menu-item" onclick="window.location.href='mapa_navegacion.html'">🗺️ Mapa Navegación</div>
+            </div>
+            <div class="btn-emergencia" onclick="alert('🚨 Alerta crítica enviada a EMI / AMI y acudientes (RF13)')">
+                🚨 ALERTA EMERGENCIA<br>EMI / AMI (RF13)
+            </div>
+        </div>
+
+        <!-- CONTENIDO CENTRAL -->
+        <div class="main">
+            <div class="topbar">
+                <h2>Módulo Asistencial y Clínico (RF02 / RF03)</h2>
+                <div class="usuario-badge">Perfil: Enfermería / Médico</div>
+            </div>
+
+            <!-- FORMULARIO DE REGISTRO CLÍNICO -->
+            <div class="panel-clinico">
+                <h3>Registro de Signos Vitales y Bitácora Diaria (RF02 / RF11)</h3>
+                <div class="grid-campos">
+                    <div class="campo">
+                        <label for="residente">Residente *</label>
+                        <select id="residente">
+                            <option>María Elena Gómez (C.C. 22.456.789)</option>
+                            <option>Carlos Alberto Ruiz (C.C. 8.765.432)</option>
+                            <option>Rosaura Mendoza (C.C. 32.109.876)</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="presion">Presión Arterial (mmHg) *</label>
+                        <input type="text" id="presion" placeholder="Ej. 120/80">
+                    </div>
+                    <div class="campo">
+                        <label for="temperatura">Temperatura (°C) *</label>
+                        <input type="number" step="0.1" id="temperatura" placeholder="Ej. 36.5">
+                    </div>
+                </div>
+
+                <div class="fila-nota">
+                    <div class="campo" style="flex: 1;">
+                        <label for="observacion">Nota de Evolución / Laboratorio (RF06) *</label>
+                        <input type="text" id="observacion" placeholder="Ej. Signos estables, hidratación adecuada...">
+                    </div>
+                    <button class="btn-guardar" onclick="registrarControl()">Guardar Registro</button>
+                </div>
+            </div>
+
+            <!-- HISTORIAL DE CONTROLES -->
+            <div class="panel-tabla">
+                <h3>Últimos Controles Clínicos Registrados Hoy</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Residente</th>
+                            <th>Presión</th>
+                            <th>Temp.</th>
+                            <th>Observación Clínica</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaControles">
+                        <tr>
+                            <td>07:30 AM</td>
+                            <td>María Elena Gómez</td>
+                            <td>118/76 mmHg</td>
+                            <td>36.4 °C</td>
+                            <td>Sin novedad, desayuno completo.</td>
+                        </tr>
+                        <tr>
+                            <td>08:15 AM</td>
+                            <td>Carlos Alberto Ruiz</td>
+                            <td>125/80 mmHg</td>
+                            <td>36.6 °C</td>
+                            <td>Glucometría en rango normal.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function registrarControl() {
+            const residente = document.getElementById('residente').value.split(' (')[0];
+            const presion = document.getElementById('presion').value.trim();
+            const temp = document.getElementById('temperatura').value.trim();
+            const obs = document.getElementById('observacion').value.trim();
+
+            if (!presion || !temp || !obs) {
+                alert("Por favor complete todos los signos vitales y la observación (*).");
+                return;
+            }
+            alert("Registro clínico guardado exitosamente en la historia del residente.");
+                        // Esta línea te devuelve automáticamente al Panel Principal:
+            window.location.href = "dashboard_edadsegura.html";
+        }
+            const tabla = document.getElementById('tablaControles');
+            const nuevaFila = `<tr>
+                <td>Ahora</td>
+                <td>${residente}</td>
+                <td>${presion} mmHg</td>
+                <td>${temp} °C</td>
+                <td>${obs}</td>
+            </tr>`;
+            tabla.innerHTML = nuevaFila + tabla.innerHTML;
+
+            document.getElementById('presion').value = "";
+            document.getElementById('temperatura').value = "";
+            document.getElementById('observacion').value = "";
+            alert("Registro clínico guardado exitosamente en la historia del residente.");
+
+    </script>
+</body>
+</html>

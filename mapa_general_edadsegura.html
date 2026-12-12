@@ -1,0 +1,177 @@
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de Navegación General - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .mapa {
+            background-color: #FFFFFF;
+            border: 2px solid var(--verde);
+            border-radius: 12px;
+            padding: 26px 30px;
+            width: 880px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(19, 91, 125, 0.12);
+        }
+        h2 {
+            color: var(--azul);
+            font-size: 17px;
+            text-transform: uppercase;
+            margin: 0 0 4px 0;
+        }
+        .sub {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .nivel-1 {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 12px 24px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .nivel-1 small {
+            display: block;
+            font-weight: normal;
+            font-size: 11.5px;
+            opacity: 0.9;
+        }
+        .flecha {
+            color: var(--azul);
+            font-weight: bold;
+            font-size: 18px;
+            margin: 6px 0;
+        }
+        .nivel-2 {
+            background-color: var(--crema);
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            padding: 12px 24px;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .modulos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .mod-card {
+            background-color: var(--crema);
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: left;
+        }
+        .mod-card span {
+            display: inline-block;
+            background-color: var(--verde);
+            color: var(--crema);
+            font-size: 10.5px;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        .mod-card strong {
+            display: block;
+            color: var(--azul);
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        .mod-card p {
+            color: #4A5568;
+            font-size: 11.5px;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mapa">
+        <img src="img/logo.png" alt="Logo EdadSegura" style="width: 52px; height: 52px; object-fit: cover; border-radius: 50%; border: 2px solid var(--azul); margin-bottom: 10px;">
+        <h2>Mapa de Navegación General – Sistema EdadSegura</h2>
+        <div class="sub">Arquitectura jerárquica de vistas y control de acceso basado en roles (RBAC)</div>
+
+                <!-- P1. Inicio de Sesión -->
+        <div class="nivel-1" style="cursor: pointer;" onclick="window.location.href='pantalla1_login.html'">
+            P1. INICIO DE SESIÓN Y VALIDACIÓN DE ROL (RF08 / RF12)
+            <small>Autenticación segura • Manejo de errores de acceso</small>
+        </div>
+
+        <div class="flecha">↓ (Validación de credenciales y perfil)</div>
+
+        <!-- P2. Dashboard Institucional -->
+        <div class="nivel-2" style="cursor: pointer;" onclick="window.location.href='dashboard_edadsegura.html'">
+            P2. PANEL PRINCIPAL / DASHBOARD INSTITUCIONAL (RF04 / RF10 / RF13)
+            <small style="display:block; font-weight:normal; font-size:12px; color:#658361;">Menú lateral dinámico • Alertas médicas activas • Botón Emergencia EMI/AMI</small>
+        </div>
+
+        <div class="flecha">↓ (Navegación hacia módulos según permisos del perfil)</div>
+
+        <div class="modulos">
+            <!-- P3. Admisiones y Residentes -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='pantalla2_registro.html'">
+                <span>RF01 • HU01</span>
+                <strong>P3. Admisiones y Residentes</strong>
+                <p>Registro de adultos mayores, acudientes, EPS y consulta de fichas.</p>
+            </div>
+
+            <!-- P4. Módulo Asistencial -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='asistencial.html'">
+                <span>RF02 • RF03 • RF06 • RF11</span>
+                <strong>P4. Módulo Asistencial y Clínico</strong>
+                <p>Historias médicas, dosis de medicamentos, laboratorio y bitácora diaria.</p>
+            </div>
+
+            <!-- P5. Gestión Administrativa y Legal -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='administrativa.html'">
+                <span>RF05 • RF07</span>
+                <strong>P5. Gestión Administrativa y Legal</strong>
+                <p>Agenda de citas médicas y repositorio de documentos legales/certificados.</p>
+            </div>
+
+            <!-- P6. Inventarios y Proveedores -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='inventarios.html'">
+                <span>RF14.1 – RF14.7</span>
+                <strong>P6. Inventarios y Proveedores</strong>
+                <p>Control de stock en tiempo real, entradas, salidas y alertas de insumos.</p>
+            </div>
+
+            <!-- P7. Portal Consulta Familiar -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='portal-familiar.html'">
+                <span>RF09 • HU09</span>
+                <strong>P7. Portal Consulta Familiar</strong>
+                <p>Vista simplificada de solo lectura para acudientes autorizados.</p>
+            </div>
+
+            <!-- P8. Administración y Seguridad -->
+            <div class="mod-card" style="cursor: pointer;" onclick="window.location.href='seguridad.html'">
+                <span>RF08 • RF12</span>
+                <strong>P8. Administración y Seguridad</strong>
+                <p>Creación de usuarios, asignación de roles y logs de auditoría.</p>
+            </div>
+        </div>
+        </div>
+    </div>
+
+</body>
+</html>

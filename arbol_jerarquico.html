@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Árbol Jerárquico de Navegación - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #EDEDED;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .lienzo {
+            background-color: #FFFFFF;
+            border: 2px solid var(--verde);
+            border-radius: 12px;
+            padding: 28px 32px;
+            width: 1020px;
+            box-shadow: 0 8px 22px rgba(19, 91, 125, 0.12);
+        }
+        .encabezado {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .encabezado h2 {
+            color: var(--azul);
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .encabezado p {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        /* Estructura de árbol con conectores */
+        .arbol {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .nodo-raiz {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13.5px;
+            box-shadow: 0 4px 10px rgba(19, 91, 125, 0.2);
+        }
+        .nodo-raiz small {
+            display: block;
+            font-weight: normal;
+            font-size: 11px;
+            margin-top: 3px;
+            opacity: 0.9;
+        }
+        .linea-v {
+            width: 2.5px;
+            height: 22px;
+            background-color: var(--azul);
+        }
+        /* Nivel 1: Login + Ramificaciones de acceso */
+        .nivel-acceso {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nodo-p1 {
+            background-color: var(--crema);
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .sub-acceso {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            border-left: 2px dashed var(--verde);
+            padding-left: 12px;
+        }
+        .tag-sub {
+            background-color: #F4F7F4;
+            border: 1px solid var(--verde);
+            color: var(--azul);
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+        /* Nivel 2: Panel Principal */
+        .nodo-p2 {
+            background-color: var(--verde);
+            color: var(--crema);
+            padding: 11px 28px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13.5px;
+        }
+        .nodo-p2 small {
+            display: block;
+            font-weight: normal;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        /* Barra horizontal distribuidora de los 6 módulos */
+        .barra-h {
+            width: 86%;
+            height: 2.5px;
+            background-color: var(--azul);
+        }
+        .fila-modulos {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+        .columna-mod {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .conector-corto {
+            width: 2px;
+            height: 16px;
+            background-color: var(--azul);
+        }
+        .caja-principal {
+            width: 100%;
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 9px 8px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: bold;
+            min-height: 54px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .caja-principal span {
+            font-size: 9.5px;
+            color: #A3C19E;
+            margin-bottom: 2px;
+        }
+        /* Ramificaciones secundarias debajo de cada módulo */
+        .ramas-secundarias {
+            width: 92%;
+            margin-top: 8px;
+            padding-left: 8px;
+            border-left: 2px solid var(--verde);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .hoja {
+            background-color: var(--crema);
+            border: 1px solid var(--verde);
+            color: var(--azul);
+            font-size: 10.5px;
+            padding: 6px 7px;
+            border-radius: 5px;
+            line-height: 1.25;
+            position: relative;
+        }
+        .hoja::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            width: 8px;
+            height: 1.5px;
+            background-color: var(--verde);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lienzo">
+        <div class="encabezado">
+            <h2>Árbol Jerárquico y Ramificaciones del Sistema – EdadSegura</h2>
+            <p>Distribución de 10 vistas HTML por niveles de importancia y subsecciones funcionales</p>
+        </div>
+
+        <div class="arbol">
+            <!-- RAÍZ -->
+            <div class="nodo-raiz">
+                SISTEMA DE INFORMACIÓN EDADSEGURA (10 Páginas)
+                <small>Arquitectura Compuesta: Lineal + Estrella + Árbol Jerárquico</small>
+            </div>
+
+            <div class="linea-v"></div>
+
+            <!-- NIVEL 1 -->
+            <div class="nivel-acceso">
+                <div class="nodo-p1">
+                    NIVEL 1: P1. Inicio de Sesión<br>
+                    <small style="font-weight:normal; font-size:11px;">(pantalla1_login.html)</small>
+                </div>
+                <div class="sub-acceso">
+                    <div class="tag-sub">↳ Rama 1.1: Recuperación de clave institucional</div>
+                    <div class="tag-sub">↳ Rama 1.2: Pantalla Error (pantalla3_error.html)</div>
+                </div>
+            </div>
+
+            <div class="linea-v"></div>
+
+            <!-- NIVEL 2 -->
+            <div class="nodo-p2">
+                NIVEL 2: P2. Panel Principal / Portada Institucional (dashboard_edadsegura.html)
+                <small>Distribuidor central • Alerta Global Emergencia EMI / AMI (RF13)</small>
+            </div>
+
+            <div class="linea-v"></div>
+            <div class="barra-h"></div>
+
+            <!-- NIVEL 3: 6 RAMAS PRINCIPALES + SUBSECCIONES -->
+            <div class="fila-modulos">
+                <!-- P3 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P3 • RF01</span>Admisiones y Residentes</div>
+                    <div class="ramas-secundarias">
+                        <div class="hoja">3.1 Registro Adulto Mayor (pantalla2_registro.html)</div>
+                        <div class="hoja">3.2 Validación cédula y persistencia local</div>
+                    </div>
+                </div>
+
+                <!-- P4 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P4 • RF02/03/06</span>Asistencial y Clínico</div>
+                    <div class="ramas-secundarias">
+                        <div class="hoja">4.1 Signos vitales (asistencial.html)</div>
+                        <div class="hoja">4.2 Medicamentos y laboratorio</div>
+                        <div class="hoja">4.3 Bitácora clínica diaria (RF11)</div>
+                    </div>
+                </div>
+
+                <!-- P5 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P5 • RF05/07</span>Administrativa y Legal</div>
+                    <div class="ramas-secundarias">
+                        <div class="hoja">5.1 Agenda citas (administrativa.html)</div>
+                        <div class="hoja">5.2 Repositorio legal y consentimientos</div>
+                    </div>
+                </div>
+
+                <!-- P6 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P6 • RF14</span>Inventarios y Proveedores</div>
+                    <div class="ramas-secundarias">
+                        <div class="hoja">6.1 Entradas y salidas (inventarios.html)</div>
+                        <div class="hoja">6.2 Stock en vivo y alertas bajas</div>
+                    </div>
+                </div>
+
+                <!-- P7 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P7 • RF09</span>Portal Consulta Familiar</div>
+                    <div class="ramas-secundarias">
+                        <div class="hoja">7.1 Ficha estado (portal_familiar.html)</div>
+                        <div class="hoja">7.2 Novedades del día y próximas citas</div>
+                    </div>
+                </div>
+
+                <!-- P8 -->
+                <div class="columna-mod">
+                    <div class="conector-corto"></div>
+                    <div class="caja-principal"><span>P8 • RF08/12</span>Administración y Seguridad</div>
+                                        <div class="ramas-secundarias">
+                        <div class="hoja">8.1 Cuentas y roles (seguridad.html)</div>
+                        <div class="hoja">8.2 Usuarios activos y logs auditoría</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

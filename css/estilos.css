@@ -1,0 +1,309 @@
+/* Paleta Institucional EdadSegura - Regla 60-30-10 */
+:root {
+  --crema-calido: #FBF7EE;   /* 60% Color Primario */
+  --azul-petroleo: #135B7D;  /* 30% Color Secundario */
+  --verde-salvia: #658361;   /* 10% Color de Acento */
+  --blanco: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Arial, sans-serif; /* Tipografía sin serifas */
+}
+
+body {
+  background-color: var(--crema-calido);
+  color: var(--azul-petroleo);
+  line-height: 1.5;
+}
+
+/* --- TARJETAS CENTRADAS (LOGIN, REGISTRO EV01, ERROR) --- */
+.vista-centrada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.tarjeta-institucional {
+  background-color: var(--crema-calido);
+  border: 2px solid var(--verde-salvia);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 460px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(19, 91, 125, 0.12);
+}
+
+.banner-superior {
+  background-color: var(--blanco);
+  border-bottom: 3px solid var(--azul-petroleo);
+  text-align: center;
+  padding: 0;
+}
+
+.banner-superior h2 {
+  color: var(--azul-petroleo);
+  font-size: 1.5rem;
+}
+
+.banner-superior p {
+  color: var(--verde-salvia);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.logo-grande {
+  width: 240px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  padding: 0.8rem 0;
+}
+
+.cuerpo-tarjeta {
+  padding: 1.2rem 1.8rem;
+}
+
+.titulo-vista {
+  text-align: center;
+  color: var(--azul-petroleo);
+  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+}
+
+/* Formularios accesibles (WCAG + Nielsen) */
+.grupo-campo {
+  margin-bottom: 0.7rem;
+}
+
+.grupo-campo label {
+  display: block;
+  font-weight: 700;
+  color: var(--azul-petroleo);
+  margin-bottom: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.grupo-campo input,
+.grupo-campo select {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1.5px solid var(--verde-salvia);
+  border-radius: 6px;
+  background-color: var(--blanco);
+  color: var(--azul-petroleo);
+  font-size: 0.9rem;
+}
+
+.grupo-campo input:focus,
+.grupo-campo select:focus {
+  outline: 3px solid var(--verde-salvia);
+}
+
+/* Botones estandarizados */
+.fila-botones {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.btn-primario {
+  flex: 1;
+  background-color: var(--azul-petroleo);
+  color: var(--crema-calido);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-secundario {
+  flex: 1;
+  background-color: var(--blanco);
+  color: var(--azul-petroleo);
+  border: 2px solid var(--verde-salvia);
+  padding: 0.75rem 1rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.enlace-auxiliar {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--verde-salvia);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.nota-pie {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--azul-petroleo);
+  margin-top: 1.2rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--verde-salvia);
+}
+
+/* --- PANTALLA DE ERROR (EV01) --- */
+.icono-alerta {
+  width: 56px;
+  height: 56px;
+  background-color: var(--azul-petroleo);
+  color: var(--crema-calido);
+  border: 3px solid var(--verde-salvia);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0 auto 1rem auto;
+}
+
+/* --- LAYOUT DASHBOARD Y MÓDULOS (EV03) --- */
+.layout-sistema {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.menu-lateral {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: var(--azul-petroleo);
+  color: var(--crema-calido);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.marca {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--verde-salvia);
+}
+
+.marca img {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 50%;
+  background-color: var(--blanco);
+  padding: 2px;
+}
+
+.menu-lateral a {
+  display: block;
+  color: var(--crema-calido);
+  text-decoration: none;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.menu-lateral a:hover,
+.menu-lateral a.activo {
+  background-color: var(--verde-salvia);
+  font-weight: 700;
+}
+
+.contenido-principal {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 2rem;
+}
+
+.encabezado-modulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--verde-salvia);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.etiqueta-perfil {
+  background-color: var(--verde-salvia);
+  color: var(--crema-calido);
+  padding: 0.35rem 0.9rem;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.panel-blanco {
+  background-color: var(--blanco);
+  color: var(--azul-petroleo);
+  border: 1.5px solid var(--verde-salvia);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* --- TABLAS Y ETIQUETAS DE ESTADO (PILLS) --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th {
+  background-color: var(--azul-petroleo);
+  color: var(--crema-calido);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--verde-salvia);
+}
+
+.pill,
+.pill-ok {
+  background-color: var(--crema-calido);
+  border: 1px solid var(--verde-salvia);
+  color: var(--verde-salvia);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 11px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.pill-bajo {
+  background-color: #FEF2F2;
+  border: 1px solid #B91C1C;
+  color: #B91C1C;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 11px;
+  white-space: nowrap;
+  display: inline-block;
+}

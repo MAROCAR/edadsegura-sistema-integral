@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pantalla 2 - Registro de Usuario | EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        body {
+            background-color: #EDEDED;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+        .titulo-superior {
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .tarjeta {
+            width: 380px;
+            background-color: var(--crema);
+            border: 1.5px solid var(--verde);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(19, 91, 125, 0.12);
+        }
+        .banner-logo {
+            width: 100%;
+            display: block;
+            border-bottom: 2px solid var(--azul);
+        }
+        .cuerpo-form {
+            padding: 22px 28px;
+            text-align: center;
+        }
+        h2 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+        .fila-campo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            text-align: right;
+        }
+        label {
+            width: 40%;
+            color: var(--azul);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding-right: 10px;
+        }
+        input {
+            width: 60%;
+            padding: 7px 10px;
+            border: 1.5px solid var(--verde);
+            border-radius: 5px;
+            background-color: #FFFFFF;
+            color: var(--azul);
+            font-size: 13px;
+        }
+        .botones {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn-guardar {
+            background-color: var(--azul);
+            color: var(--crema);
+            border: none;
+            padding: 9px 22px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-cancelar {
+            background-color: var(--crema);
+            color: var(--verde);
+            border: 1.5px solid var(--verde);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .nota-acceso {
+            color: var(--azul);
+            font-size: 11.5px;
+            font-weight: 600;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(101, 131, 97, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="titulo-superior">EdadSegura – Módulo de Admisiones</div>
+
+    <div class="tarjeta">
+        <img src="img/logo.png" alt="Logo EdadSegura" class="banner-logo">
+        
+        <div class="cuerpo-form">
+            <h2>Registro de Adulto Mayor</h2>
+
+            <div class="fila-campo">
+                <label for="nombres">Nombres *</label>
+                <input type="text" id="nombres" placeholder="Ej. María Elena">
+            </div>
+
+            <div class="fila-campo">
+                <label for="apellidos">Apellidos *</label>
+                <input type="text" id="apellidos" placeholder="Ej. Gómez Pérez">
+            </div>
+
+            <div class="fila-campo">
+                <label for="cedula">N° de Cédula *</label>
+                <input type="number" id="cedula" placeholder="Ej. 8765432">
+            </div>
+
+            <div class="fila-campo">
+                <label for="nacimiento">Fecha Nacimiento *</label>
+                <input type="date" id="nacimiento">
+            </div>
+
+            <div class="botones">
+                <button type="button" class="btn-cancelar" onclick="window.location.href='dashboard_edadsegura.html'">Cancelar</button>
+                <button type="button" class="btn-guardar" onclick="guardarRegistro()">Guardar</button>
+            </div>
+
+            <!-- Aviso elegante integrado dentro de la misma tarjeta -->
+            <div id="mensajeExito" style="display: none; background-color: #FFFFFF; border: 1.5px solid var(--verde); color: var(--verde); font-size: 12px; font-weight: 600; padding: 10px; border-radius: 6px; margin-top: 14px;">
+                <span id="textoExito"></span><br>
+                <a href="dashboard_edadsegura.html" style="display: inline-block; margin-top: 6px; color: var(--azul); text-decoration: underline;">← Volver al Panel Principal</a>
+            </div>
+
+            <div class="nota-acceso">
+                Todos los campos marcados con (*) son obligatorios (RF01)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let residentes = JSON.parse(localStorage.getItem('edadsegura_residentes')) || [
+            { nombre: "María Elena Gómez Pérez", cedula: "22456789", nacimiento: "1948-05-14" }
+        ];
+
+        function guardarRegistro() {
+            const nombres = document.getElementById('nombres').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const cedula = document.getElementById('cedula').value.trim();
+            const nacimiento = document.getElementById('nacimiento').value.trim();
+
+            const existe = residentes.some(r => r.cedula === cedula);
+            if (!nombres || !apellidos || !cedula || !nacimiento || existe) {
+                window.location.href = "pantalla3_error.html?origen=pantalla2_registro.html";
+                return;
+            }
+
+            residentes.unshift({
+                nombre: `${nombres} ${apellidos}`,
+                cedula: cedula,
+                nacimiento: nacimiento
+            });
+            localStorage.setItem('edadsegura_residentes', JSON.stringify(residentes));
+
+            // Muestra el mensaje limpio dentro de la tarjeta
+            document.getElementById('textoExito').innerText = `✓ Residente ${nombres} ${apellidos} registrado (Total: ${residentes.length} activos).`;
+            document.getElementById('mensajeExito').style.display = "block";
+
+            // Limpia los campos
+            document.getElementById('nombres').value = "";
+            document.getElementById('apellidos').value = "";
+            document.getElementById('cedula').value = "";
+            document.getElementById('nacimiento').value = "";
+        }
+    </script>
+
+</body>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa de Navegación App Móvil - EdadSegura</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <style>
+        :root {
+            --crema: #FBF7EE;
+            --azul: #135B7D;
+            --verde: #658361;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #EDEDED;
+            display: flex;
+            justify-content: center;
+            padding: 25px;
+        }
+        .lienzo {
+            background-color: #FFFFFF;
+            border: 2px solid var(--verde);
+            border-radius: 12px;
+            padding: 28px 32px;
+            width: 960px;
+            box-shadow: 0 8px 22px rgba(19, 91, 125, 0.12);
+        }
+        .encabezado {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .encabezado h2 {
+            color: var(--azul);
+            font-size: 18px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .encabezado p {
+            color: var(--verde);
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .arbol {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .nodo-raiz {
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .nodo-raiz small {
+            display: block;
+            font-weight: normal;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+        .linea-v {
+            width: 2.5px;
+            height: 20px;
+            background-color: var(--azul);
+        }
+        .nivel-login {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .nodo-login {
+            background-color: var(--crema);
+            border: 2px solid var(--azul);
+            color: var(--azul);
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .rama-error {
+            background-color: #FEF2F2;
+            border: 1.5px dashed #B91C1C;
+            color: #B91C1C;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .nodo-bottom-bar {
+            background-color: var(--verde);
+            color: var(--crema);
+            padding: 10px 26px;
+            border-radius: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        .barra-h {
+            width: 76%;
+            height: 2.5px;
+            background-color: var(--azul);
+        }
+        .grid-pantallas {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+        .col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .conector {
+            width: 2px;
+            height: 16px;
+            background-color: var(--azul);
+        }
+        .pantalla-box {
+            width: 100%;
+            background-color: var(--azul);
+            color: var(--crema);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .pantalla-box span {
+            display: block;
+            font-size: 10px;
+            color: #B7D4B2;
+            margin-bottom: 2px;
+        }
+        .sub-ramas {
+            width: 92%;
+            margin-top: 8px;
+            padding-left: 10px;
+            border-left: 2px solid var(--verde);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .sub-item {
+            background-color: var(--crema);
+            border: 1px solid var(--verde);
+            color: var(--azul);
+            font-size: 11px;
+            padding: 7px 8px;
+            border-radius: 6px;
+            position: relative;
+        }
+        .sub-item::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            width: 10px;
+            height: 1.5px;
+            background-color: var(--verde);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lienzo">
+        <div class="encabezado">
+            <h2>Mapa de Navegación Jerárquico – App Móvil EdadSegura</h2>
+            <p>Arquitectura móvil de 8 vistas (360 x 800 px) con Barra de Navegación Inferior (Bottom Bar)</p>
+        </div>
+
+        <div class="arbol">
+            <div class="nodo-raiz">
+                APP MÓVIL EDADSEGURA (Android / iOS)
+                <small>Diseño Responsivo • Estructura Compuesta (Lineal + Bottom Bar + Árbol)</small>
+            </div>
+
+            <div class="linea-v"></div>
+
+            <div class="nivel-login">
+                <div class="nodo-login">
+                    M1. Inicio de Sesión Móvil<br>
+                    <small style="font-weight:normal; font-size:11px;">Validación credenciales y rol (RF08)</small>
+                </div>
+                <div class="rama-error">
+                    ↳ M1.1 Pantalla Error Táctil<br>
+                    <small style="font-weight:normal;">Retorno en 1 toque</small>
+                </div>
+            </div>
+
+            <div class="linea-v"></div>
+
+            <div class="nodo-bottom-bar">
+                BARRA DE NAVEGACIÓN INFERIOR (ZONA DEL PULGAR – 4 DESTINOS)
+            </div>
+
+            <div class="linea-v"></div>
+            <div class="barra-h"></div>
+
+            <div class="grid-pantallas">
+                <!-- M2 -->
+                <div class="col">
+                    <div class="conector"></div>
+                    <div class="pantalla-box"><span>Tab 1 • RF10 / RF13</span>M2. Inicio Móvil</div>
+                    <div class="sub-ramas">
+                        <div class="sub-item">2.1 Resumen diario y alertas críticas</div>
+                        <div class="sub-item">2.2 Botón Emergencia EMI / AMI (RF13)</div>
+                    </div>
+                </div>
+
+                <!-- M3 -->
+                <div class="col">
+                    <div class="conector"></div>
+                    <div class="pantalla-box"><span>Tab 2 • RF02 / RF03</span>M3. Asistencial Móvil</div>
+                    <div class="sub-ramas">
+                        <div class="sub-item">3.1 Registro rápido signos vitales</div>
+                        <div class="sub-item">3.2 Control dosis medicamentos</div>
+                    </div>
+                </div>
+
+                <!-- M4 -->
+                <div class="col">
+                    <div class="conector"></div>
+                    <div class="pantalla-box"><span>Tab 3 • RF05 / RF14</span>M4. Gestión y Stock</div>
+                    <div class="sub-ramas">
+                        <div class="sub-item">4.1 Agenda de citas médicas</div>
+                        <div class="sub-item">4.2 Alertas de insumos bajos</div>
+                    </div>
+                </div>
+
+                <!-- M5 -->
+                <div class="col">
+                    <div class="conector"></div>
+                    <div class="pantalla-box"><span>Tab 4 • RF09 / RF11</span>M5. Portal Familiar</div>
+                    <div class="sub-ramas">
+                        <div class="sub-item">5.1 Estado general del residente</div>
+                        <div class="sub-item">5.2 Bitácora diaria para acudientes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
